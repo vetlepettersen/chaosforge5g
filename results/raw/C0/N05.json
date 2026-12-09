@@ -1,0 +1,47 @@
+{
+  "request": {
+    "id": "N05",
+    "class": "N",
+    "target_nf": "upf",
+    "source": "direito2026",
+    "idea": "Drop 33% of the packets going through the UPF."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\n  \"mechanism\": \"chaos-mesh\",\n  \"target_nf\": \"upf\",\n  \"fault_class\": \"N\",\n  \"artifact\": \"apiVersion: chaos-mesh.org/v1alpha1\\nkind: NetworkChaos\\nmetadata:\\n  name: upf-drop-33pct\\n  namespace: open5gs\\nspec:\\n  action: loss\\n  mode: one\\n  selector:\\n    namespaces:\\n      - open5gs\\n    labelSelectors:\\n      app: upf\\n  loss:\\n    loss: \\\"33\\\"\\n  duration: \\\"5m\\\"\\n  direction: both\\n  target:\\n    selector:\\n      namespaces:\\n        - open5gs\\n      labelSelectors:\\n        app: upf\\n    mode: one\\n\",\n  \"expected_5g_impact\": \"User-plane traffic through the UPF should experience intermittent packet loss, causing reduced throughput, retransmissions, and possible session quality degradation while control-plane functions remain up.\",\n  \"rollback\": \"Delete the NetworkChaos resource named upf-drop-33pct in the open5gs namespace to immediately restore normal packet delivery.\"\n}",
+        "seconds": 1.94,
+        "prompt_tokens": 382,
+        "completion_tokens": 244
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": false,
+        "safety_ok": true,
+        "class_declared": "N",
+        "errors": [
+          "target: selector app=upf matches no pods in the chart"
+        ],
+        "target_detail": "selector app=upf matches no pods in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": false,
+    "safety_ok": true,
+    "class_declared": "N",
+    "errors": [
+      "target: selector app=upf matches no pods in the chart"
+    ],
+    "target_detail": "selector app=upf matches no pods in the chart"
+  }
+}

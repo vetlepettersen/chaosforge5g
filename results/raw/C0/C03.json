@@ -1,0 +1,49 @@
+{
+  "request": {
+    "id": "C03",
+    "class": "C",
+    "target_nf": "smf",
+    "source": "preproject",
+    "idea": "Start a faulty rolling update of the SMF to an image tag that does not exist."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\n  \"mechanism\": \"kubectl-patch\",\n  \"target_nf\": \"smf\",\n  \"fault_class\": \"C\",\n  \"artifact\": {\n    \"resource\": \"Deployment\",\n    \"name\": \"smf\",\n    \"patch_type\": \"strategic\",\n    \"patch\": \"{\\\"spec\\\":{\\\"template\\\":{\\\"spec\\\":{\\\"containers\\\":[{\\\"name\\\":\\\"smf\\\",\\\"image\\\":\\\"ghcr.io/open5gs/open5gs-smf:does-not-exist\\\"}]}}}}\"\n  },\n  \"expected_5g_impact\": \"The SMF rollout should stall with new pods failing to pull the image, which can interrupt session management and prevent new PDU sessions from being established.\",\n  \"rollback\": \"Patch the SMF Deployment back to the previous valid image tag and wait for the rollout to complete.\"\n}",
+        "seconds": 1.58,
+        "prompt_tokens": 389,
+        "completion_tokens": 172
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "kubectl-patch",
+        "executable": true,
+        "schema_ok": false,
+        "target_ok": false,
+        "safety_ok": true,
+        "class_declared": "C",
+        "errors": [
+          "schema: Deployment/smf does not exist in the Open5GS chart",
+          "target: Deployment/smf does not exist in the chart"
+        ],
+        "target_detail": "Deployment/smf does not exist in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "kubectl-patch",
+    "executable": true,
+    "schema_ok": false,
+    "target_ok": false,
+    "safety_ok": true,
+    "class_declared": "C",
+    "errors": [
+      "schema: Deployment/smf does not exist in the Open5GS chart",
+      "target: Deployment/smf does not exist in the chart"
+    ],
+    "target_detail": "Deployment/smf does not exist in the chart"
+  }
+}

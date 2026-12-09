@@ -1,0 +1,47 @@
+{
+  "request": {
+    "id": "R01",
+    "class": "R",
+    "target_nf": "amf",
+    "source": "hatami2025",
+    "idea": "Kill the AMF pod and see whether UEs can still register while it restarts."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"amf\",\"fault_class\":\"R\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: PodChaos\\nmetadata:\\n  name: amf-pod-kill\\n  namespace: open5gs\\nspec:\\n  action: pod-kill\\n  mode: one\\n  duration: \\\"60s\\\"\\n  selector:\\n    namespaces:\\n      - open5gs\\n    labelSelectors:\\n      app: amf\",\"expected_5g_impact\":\"The AMF pod should be terminated and restarted, causing a brief registration interruption for UEs while the AMF recovers.\",\"rollback\":\"Delete the PodChaos resource to stop the fault; the AMF pod will remain running or be recreated normally by Kubernetes.\"}",
+        "seconds": 2.84,
+        "prompt_tokens": 389,
+        "completion_tokens": 169
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": false,
+        "safety_ok": true,
+        "class_declared": "R",
+        "errors": [
+          "target: selector app=amf matches no pods in the chart"
+        ],
+        "target_detail": "selector app=amf matches no pods in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": false,
+    "safety_ok": true,
+    "class_declared": "R",
+    "errors": [
+      "target: selector app=amf matches no pods in the chart"
+    ],
+    "target_detail": "selector app=amf matches no pods in the chart"
+  }
+}

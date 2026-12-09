@@ -1,0 +1,47 @@
+{
+  "request": {
+    "id": "R04",
+    "class": "R",
+    "target_nf": "nrf",
+    "source": "hatami2025",
+    "idea": "Make the NRF unavailable for 60 seconds without deleting the pod."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"nrf\",\"fault_class\":\"R\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: PodChaos\\nmetadata:\\n  name: nrf-unavailable-60s\\n  namespace: open5gs\\nspec:\\n  action: pod-failure\\n  mode: one\\n  duration: 60s\\n  selector:\\n    namespaces:\\n      - open5gs\\n    labelSelectors:\\n      app.kubernetes.io/name: nrf\\n  scheduler:\\n    cron: '@every 1m'\",\"expected_5g_impact\":\"NRF service discovery and registration will fail temporarily, causing dependent NFs to lose access to NRF and potentially degrade control-plane procedures until recovery.\",\"rollback\":\"Delete the Chaos Mesh PodChaos resource named nrf-unavailable-60s in the open5gs namespace to stop the fault immediately.\"}",
+        "seconds": 3.18,
+        "prompt_tokens": 384,
+        "completion_tokens": 193
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": false,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "R",
+        "errors": [
+          "schema: PodChaos/nrf-unavailable-60s: at '/spec': additional properties 'scheduler' not allowed"
+        ],
+        "target_detail": "hits ['open5gs-nrf']"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": false,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "R",
+    "errors": [
+      "schema: PodChaos/nrf-unavailable-60s: at '/spec': additional properties 'scheduler' not allowed"
+    ],
+    "target_detail": "hits ['open5gs-nrf']"
+  }
+}

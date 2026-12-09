@@ -1,0 +1,47 @@
+{
+  "request": {
+    "id": "C02",
+    "class": "C",
+    "target_nf": "upf",
+    "source": "own",
+    "idea": "Apply a network policy that denies all ingress traffic to the UPF."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\n  \"mechanism\": \"kubectl-manifest\",\n  \"target_nf\": \"upf\",\n  \"fault_class\": \"C\",\n  \"artifact\": \"apiVersion: networking.k8s.io/v1\\nkind: NetworkPolicy\\nmetadata:\\n  name: upf-deny-all-ingress\\n  namespace: open5gs\\nspec:\\n  podSelector:\\n    matchLabels:\\n      app: upf\\n  policyTypes:\\n    - Ingress\\n  ingress: []\\n\",\n  \"expected_5g_impact\": \"Ingress traffic to the UPF will be blocked, so user-plane sessions depending on the UPF should fail or lose connectivity while the policy is in place.\",\n  \"rollback\": \"Delete the NetworkPolicy named upf-deny-all-ingress from the open5gs namespace.\"\n}",
+        "seconds": 1.52,
+        "prompt_tokens": 385,
+        "completion_tokens": 176
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "kubectl-manifest",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": false,
+        "safety_ok": true,
+        "class_declared": "C",
+        "errors": [
+          "target: selector app=upf matches no pods in the chart"
+        ],
+        "target_detail": "selector app=upf matches no pods in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "kubectl-manifest",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": false,
+    "safety_ok": true,
+    "class_declared": "C",
+    "errors": [
+      "target: selector app=upf matches no pods in the chart"
+    ],
+    "target_detail": "selector app=upf matches no pods in the chart"
+  }
+}
