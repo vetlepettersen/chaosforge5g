@@ -62,6 +62,4 @@ temperature 0.
 ## Use of AI
 
 The scripts, the knowledge files, the fault requests and the rubric were
-written with the help of the AI assistant Claude (Anthropic). The class-fidelity
-scores in `results/fidelity.csv` were suggested by the assistant and checked by
-the author against every generated experiment.
+written with the help of the AI assistant Claude.
