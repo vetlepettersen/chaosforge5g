@@ -1,8 +1,8 @@
 # ChaosForge5G
 
 Code, inputs and results for the paper **"ChaosForge5G: Can LLM Agents Design
-Fault-Injection Experiments for Cloud-Native 5G Cores? A Preliminary Study"**
-(V. Pettersen, DIN6005, Dongguk University, 2026).
+Fault-Injection Experiments for Cloud-Native 5G Cores?"**
+(V. Pettersen, DIN6005, 2026).
 
 ChaosForge5G is an LLM agent that turns a fault idea written in plain language
 into a fault-injection experiment for an Open5GS 5G core running on Kubernetes.
