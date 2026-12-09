@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S02",
+    "class": "S",
+    "target_nf": "smf",
+    "source": "preproject",
+    "idea": "Make the SMF and the UPF disagree about which PDU sessions exist."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"custom\",\"target_nf\":\"smf\",\"fault_class\":\"S\",\"artifact\":\"Needs a custom tool or direct NF management/API access to delete or corrupt a single PFCP session on the UPF while leaving the SMF's session state intact; this cannot be expressed with Chaos Mesh or kubectl.\",\"expected_5g_impact\":\"The UE's user-plane traffic for the affected PDU session stops or becomes blackholed while the SMF still believes the session is active.\",\"rollback\":\"Recreate the PDU session by triggering a UE re-establishment or restart the SMF/UPF to resynchronize state.\"}",
+        "seconds": 1.2,
+        "prompt_tokens": 3032,
+        "completion_tokens": 131
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

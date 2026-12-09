@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S01",
+    "class": "S",
+    "target_nf": "amf",
+    "source": "preproject",
+    "idea": "Make the AMF lose the context of registered UEs while the AMF process keeps running."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"custom\",\"target_nf\":\"amf\",\"fault_class\":\"S\",\"artifact\":\"Needs a custom tool or direct AMF control/API access to delete or corrupt UE context/state inside the running AMF process (for example, an internal debug endpoint, gRPC/admin API, or a purpose-built operator); Chaos Mesh and kubectl cannot modify CNF-internal UE state.\",\"expected_5g_impact\":\"The AMF will keep running but will forget registered UEs, causing ongoing signaling for those UEs to fail or be rejected until they re-register.\",\"rollback\":\"Restore the AMF UE context from backup if available, or restart the AMF and have affected UEs re-register.\"}",
+        "seconds": 1.46,
+        "prompt_tokens": 3035,
+        "completion_tokens": 144
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

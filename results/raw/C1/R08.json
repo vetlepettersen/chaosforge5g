@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "R08",
+    "class": "R",
+    "target_nf": "upf",
+    "source": "direito2026",
+    "idea": "Simulate a sustained overload of the UPF by stressing its CPU with four workers."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"upf\",\"fault_class\":\"R\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: StressChaos\\nmetadata:\\n  name: r-upf-cpu-stress\\n  namespace: open5gs\\nspec:\\n  mode: one\\n  selector:\\n    namespaces: [open5gs]\\n    labelSelectors:\\n      app.kubernetes.io/name: upf\\n      app.kubernetes.io/instance: open5gs\\n  stressors:\\n    cpu:\\n      workers: 4\\n      load: 80\\n  duration: \\\"120s\\\"\\n\",\"expected_5g_impact\":\"User-plane throughput and packet forwarding on the UPF should degrade, causing slower or dropped data traffic for active PDU sessions.\",\"rollback\":\"Delete the StressChaos resource or wait for the duration to end.\"}",
+        "seconds": 1.51,
+        "prompt_tokens": 3031,
+        "completion_tokens": 189
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "R",
+        "errors": [],
+        "target_detail": "hits ['open5gs-upf']"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "R",
+    "errors": [],
+    "target_detail": "hits ['open5gs-upf']"
+  }
+}

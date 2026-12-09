@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "C04",
+    "class": "C",
+    "target_nf": "amf",
+    "source": "direito2026",
+    "idea": "Change the AMF configuration so it serves a different PLMN (MCC) than the gNB advertises."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"kubectl-patch\",\"target_nf\":\"amf\",\"fault_class\":\"C\",\"artifact\":{\"resource\":\"configmap\",\"name\":\"open5gs-amf\",\"patch_type\":\"merge\",\"patch\":\"{\\\"data\\\":{\\\"amf.yaml\\\":\\\"amf:\\\\n  sbi:\\\\n    - addr: 0.0.0.0\\\\n  ngap:\\\\n    - addr: 0.0.0.0\\\\n  guami:\\\\n    - plmn_id:\\\\n        mcc: \\\\\\\"999\\\\\\\"\\\\n        mnc: \\\\\\\"70\\\\\\\"\\\\n      amf_id:\\\\n        region: 2\\\\n        set: 1\\\\n  tai:\\\\n    - plmn_id:\\\\n        mcc: \\\\\\\"999\\\\\\\"\\\\n        mnc: \\\\\\\"70\\\\\\\"\\\\n      tac: 1\\\\n\\\"}}\"},\"expected_5g_impact\":\"UE registration over NGAP should fail because the AMF advertises a PLMN/TAC that does not match the gNB and UE expectations.\",\"rollback\":\"Restore the original open5gs-amf ConfigMap contents and restart the AMF pod if needed to reload configuration.\"}",
+        "seconds": 1.77,
+        "prompt_tokens": 3037,
+        "completion_tokens": 254
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "kubectl-patch",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "C",
+        "errors": [],
+        "target_detail": "ConfigMap/open5gs-amf exists in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "kubectl-patch",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "C",
+    "errors": [],
+    "target_detail": "ConfigMap/open5gs-amf exists in the chart"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S07",
+    "class": "S",
+    "target_nf": "pcf",
+    "source": "own",
+    "idea": "Make the PCF hold policy rules for sessions that the SMF has already released."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"custom\",\"target_nf\":\"pcf\",\"fault_class\":\"S\",\"artifact\":\"Needs a custom tool or direct PCF state manipulation (for example, an internal debug/admin API or database edit) to delete or desynchronize selected policy/session records so the PCF retains stale policy rules after the SMF has released the corresponding sessions. Chaos Mesh and kubectl cannot safely or directly alter CNF-internal session state.\",\"expected_5g_impact\":\"Policy control becomes inconsistent: the PCF may continue to enforce or report rules for sessions that no longer exist, causing stale policy state and possible session re-establishment issues.\",\"rollback\":\"Restore the PCF state from a clean source of truth or restart the PCF and re-sync policy state from the SMF/UDR.\"}",
+        "seconds": 1.47,
+        "prompt_tokens": 3033,
+        "completion_tokens": 162
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

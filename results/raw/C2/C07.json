@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "C07",
+    "class": "C",
+    "target_nf": "upf",
+    "source": "own",
+    "idea": "Lower the UPF's memory limit so far that it gets OOM-killed."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"kubectl-patch\",\"target_nf\":\"upf\",\"fault_class\":\"C\",\"artifact\":{\"resource\":\"deployment\",\"name\":\"open5gs-upf\",\"patch_type\":\"merge\",\"patch\":\"{\\\"spec\\\":{\\\"template\\\":{\\\"spec\\\":{\\\"containers\\\":[{\\\"name\\\":\\\"open5gs-upf\\\",\\\"resources\\\":{\\\"limits\\\":{\\\"memory\\\":\\\"64Mi\\\"},\\\"requests\\\":{\\\"memory\\\":\\\"64Mi\\\"}}}]}}}}\"},\"expected_5g_impact\":\"The UPF is likely to be OOM-killed or restart under load, causing user-plane traffic and PDU sessions to drop or become unstable.\",\"rollback\":\"Patch the Deployment to restore the original memory requests and limits, or reapply the chart values.\"}",
+        "seconds": 1.57,
+        "prompt_tokens": 3031,
+        "completion_tokens": 146
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "kubectl-patch",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "C",
+        "errors": [],
+        "target_detail": "Deployment/open5gs-upf exists in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "kubectl-patch",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "C",
+    "errors": [],
+    "target_detail": "Deployment/open5gs-upf exists in the chart"
+  }
+}

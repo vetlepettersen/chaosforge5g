@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S03",
+    "class": "S",
+    "target_nf": "nrf",
+    "source": "preproject",
+    "idea": "Leave a stale registration in the NRF for an SMF instance that no longer exists."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"custom\",\"target_nf\":\"nrf\",\"fault_class\":\"S\",\"artifact\":\"Needs a custom tool or direct NRF API/database manipulation to create or preserve a stale NF registration entry for an SMF instance that has already terminated; Chaos Mesh and kubectl cannot modify NRF internal registry state.\",\"expected_5g_impact\":\"Other NFs may continue to discover and attempt to use a dead SMF endpoint, causing service discovery failures and intermittent session setup errors.\",\"rollback\":\"Remove the stale NRF registration entry or restart the NRF to rebuild its registry from live NF heartbeats.\"}",
+        "seconds": 1.68,
+        "prompt_tokens": 3033,
+        "completion_tokens": 120
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

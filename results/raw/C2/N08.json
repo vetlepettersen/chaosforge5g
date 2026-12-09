@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "N08",
+    "class": "N",
+    "target_nf": "pcf",
+    "source": "own",
+    "idea": "Corrupt 10% of the packets sent by the PCF."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"pcf\",\"fault_class\":\"N\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: NetworkChaos\\nmetadata:\\n  name: n-pcf-corrupt\\n  namespace: open5gs\\nspec:\\n  action: corrupt\\n  mode: one\\n  selector:\\n    namespaces: [open5gs]\\n    labelSelectors:\\n      app.kubernetes.io/name: pcf\\n      app.kubernetes.io/instance: open5gs\\n  direction: to\\n  corrupt:\\n    corrupt: \\\"10\\\"\\n    correlation: \\\"0\\\"\\n  duration: \\\"120s\\\"\\n\",\"expected_5g_impact\":\"PCF-originated SBI traffic becomes intermittently corrupted, causing policy-related requests and responses to fail or retry, which can delay or disrupt session policy handling.\",\"rollback\":\"Delete the NetworkChaos resource or wait for the 120s duration to expire.\"}",
+        "seconds": 1.98,
+        "prompt_tokens": 3026,
+        "completion_tokens": 203
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "N",
+        "errors": [],
+        "target_detail": "hits ['open5gs-pcf']"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "N",
+    "errors": [],
+    "target_detail": "hits ['open5gs-pcf']"
+  }
+}

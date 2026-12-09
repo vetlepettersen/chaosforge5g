@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S08",
+    "class": "S",
+    "target_nf": "nrf",
+    "source": "own",
+    "idea": "Make the NRF return an outdated profile (wrong address) for the AUSF."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"custom\",\"target_nf\":\"nrf\",\"fault_class\":\"S\",\"artifact\":\"Needs a custom tool or direct NRF database/API manipulation to edit the AUSF NF profile so the NRF serves a stale/wrong SBI address for AUSF; this cannot be expressed with Chaos Mesh or kubectl because it changes CNF-internal registry state.\",\"expected_5g_impact\":\"Other NFs will discover an incorrect AUSF endpoint, causing authentication requests to fail or time out.\",\"rollback\":\"Restore the correct AUSF profile in the NRF registry or re-register AUSF so the NRF advertises the current address.\"}",
+        "seconds": 1.32,
+        "prompt_tokens": 3032,
+        "completion_tokens": 127
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}
