@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S09",
+    "class": "S",
+    "target_nf": "smf",
+    "source": "own",
+    "idea": "Make the SMF keep allocating IP addresses from a pool it believes is empty."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\n  \"mechanism\": \"custom\",\n  \"target_nf\": \"smf\",\n  \"fault_class\": \"S\",\n  \"artifact\": \"This fault requires a purpose-built test hook or debug interface inside the SMF to corrupt its internal IP pool accounting state (e.g., mark the pool as empty while leaving the allocator active), since Chaos Mesh and kubectl cannot directly modify CNF-internal allocation state.\",\n  \"expected_5g_impact\": \"SMF will continue attempting PDU session setup while handing out invalid or exhausted IP allocations, causing session establishment failures or unstable user-plane connectivity for affected UEs.\",\n  \"rollback\": \"Remove the injected test hook or restart the SMF pod to restore normal IP pool accounting and allocation behavior.\"\n}",
+        "seconds": 2.79,
+        "prompt_tokens": 389,
+        "completion_tokens": 157
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

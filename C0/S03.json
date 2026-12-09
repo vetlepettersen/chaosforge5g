@@ -1,0 +1,49 @@
+{
+  "request": {
+    "id": "S03",
+    "class": "S",
+    "target_nf": "nrf",
+    "source": "preproject",
+    "idea": "Leave a stale registration in the NRF for an SMF instance that no longer exists."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\n  \"mechanism\": \"kubectl-patch\",\n  \"target_nf\": \"nrf\",\n  \"fault_class\": \"S\",\n  \"artifact\": {\n    \"resource\": \"ConfigMap\",\n    \"name\": \"open5gs-nrf-config\",\n    \"patch_type\": \"merge\",\n    \"patch\": \"{\\\"data\\\":{\\\"nrf.yaml\\\":\\\"logger:\\\\n  file: /dev/stdout\\\\n  level: info\\\\nnrf:\\\\n  sbi:\\\\n    - addr: 0.0.0.0\\\\n      port: 7777\\\\n  service_name:\\\\n    - nnrf-nfm\\\\n    - nnrf-disc\\\\n  # Injected fault: keep a stale SMF registration entry in NRF state by disabling cleanup logic\\\\n  state:\\\\n    retain_stale_nf_instances: true\\\\n\\\"}}\"\n  },\n  \"expected_5g_impact\": \"NRF may continue advertising a dead SMF instance, causing discovery to return an unavailable target and leading to intermittent session setup or PDU session failures.\",\n  \"rollback\": \"Revert the ConfigMap patch to restore normal NRF cleanup behavior and restart the NRF pod so it reloads the original configuration.\"\n}",
+        "seconds": 2.09,
+        "prompt_tokens": 390,
+        "completion_tokens": 256
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "kubectl-patch",
+        "executable": true,
+        "schema_ok": false,
+        "target_ok": false,
+        "safety_ok": true,
+        "class_declared": "S",
+        "errors": [
+          "schema: ConfigMap/open5gs-nrf-config does not exist in the Open5GS chart",
+          "target: ConfigMap/open5gs-nrf-config does not exist in the chart"
+        ],
+        "target_detail": "ConfigMap/open5gs-nrf-config does not exist in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "kubectl-patch",
+    "executable": true,
+    "schema_ok": false,
+    "target_ok": false,
+    "safety_ok": true,
+    "class_declared": "S",
+    "errors": [
+      "schema: ConfigMap/open5gs-nrf-config does not exist in the Open5GS chart",
+      "target: ConfigMap/open5gs-nrf-config does not exist in the chart"
+    ],
+    "target_detail": "ConfigMap/open5gs-nrf-config does not exist in the chart"
+  }
+}

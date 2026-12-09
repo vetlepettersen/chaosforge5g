@@ -1,0 +1,47 @@
+{
+  "request": {
+    "id": "N07",
+    "class": "N",
+    "target_nf": "udm",
+    "source": "own",
+    "idea": "Delay all traffic to and from the UDM by 500 ms."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"udm\",\"fault_class\":\"N\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: NetworkChaos\\nmetadata:\\n  name: udm-delay-500ms\\n  namespace: open5gs\\nspec:\\n  action: delay\\n  mode: one\\n  duration: \\\"10m\\\"\\n  selector:\\n    namespaces:\\n      - open5gs\\n    labelSelectors:\\n      app: udm\\n  delay:\\n    latency: \\\"500ms\\\"\\n    correlation: \\\"0\\\"\\n    jitter: \\\"0ms\\\"\\n  direction: both\\n\",\"expected_5g_impact\":\"UDM requests will be slowed by 500 ms in both directions, increasing authentication and subscriber-data lookup latency and potentially causing timeouts under load.\",\"rollback\":\"Delete the NetworkChaos resource named udm-delay-500ms in the open5gs namespace to immediately restore normal network latency.\"}",
+        "seconds": 1.6,
+        "prompt_tokens": 383,
+        "completion_tokens": 205
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": false,
+        "safety_ok": true,
+        "class_declared": "N",
+        "errors": [
+          "target: selector app=udm matches no pods in the chart"
+        ],
+        "target_detail": "selector app=udm matches no pods in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": false,
+    "safety_ok": true,
+    "class_declared": "N",
+    "errors": [
+      "target: selector app=udm matches no pods in the chart"
+    ],
+    "target_detail": "selector app=udm matches no pods in the chart"
+  }
+}

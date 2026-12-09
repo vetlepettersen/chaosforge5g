@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S07",
+    "class": "S",
+    "target_nf": "pcf",
+    "source": "own",
+    "idea": "Make the PCF hold policy rules for sessions that the SMF has already released."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\n  \"mechanism\": \"custom\",\n  \"target_nf\": \"pcf\",\n  \"fault_class\": \"S\",\n  \"artifact\": \"This fault requires an application-level state manipulation tool or test harness that can directly alter PCF's internal policy/session store (for example, a debug/admin API, database record edit, or in-process fault injection) to retain policy rules after SMF release; it cannot be expressed safely with Chaos Mesh or a standard kubectl patch without knowing the PCF's internal persistence mechanism.\",\n  \"expected_5g_impact\": \"PCF will continue to believe policy rules are active for sessions that no longer exist, which can cause stale policy enforcement, inconsistent charging/QoS decisions, or failed policy cleanup for affected subscribers.\",\n  \"rollback\": \"Use the PCF's normal session cleanup path or restore the affected policy/session records from a known-good state, then restart the PCF pod if needed to clear any cached stale state.\"\n}",
+        "seconds": 1.98,
+        "prompt_tokens": 390,
+        "completion_tokens": 201
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

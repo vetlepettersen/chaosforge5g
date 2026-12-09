@@ -1,0 +1,47 @@
+{
+  "request": {
+    "id": "N08",
+    "class": "N",
+    "target_nf": "pcf",
+    "source": "own",
+    "idea": "Corrupt 10% of the packets sent by the PCF."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\n  \"mechanism\": \"chaos-mesh\",\n  \"target_nf\": \"pcf\",\n  \"fault_class\": \"N\",\n  \"artifact\": \"apiVersion: chaos-mesh.org/v1alpha1\\nkind: NetworkChaos\\nmetadata:\\n  name: pcf-corrupt-10pct\\n  namespace: open5gs\\nspec:\\n  action: corrupt\\n  mode: one\\n  selector:\\n    namespaces:\\n      - open5gs\\n    labelSelectors:\\n      app: pcf\\n  corrupt:\\n    corrupt: \\\"10\\\"\\n    correlation: \\\"0\\\"\\n  duration: \\\"5m\\\"\\n\",\n  \"expected_5g_impact\": \"About 10% of PCF network traffic will be corrupted, causing intermittent policy/control-plane request failures and occasional session or policy update errors.\",\n  \"rollback\": \"Delete the Chaos Mesh NetworkChaos resource named pcf-corrupt-10pct in the open5gs namespace.\"\n}",
+        "seconds": 1.79,
+        "prompt_tokens": 383,
+        "completion_tokens": 206
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": false,
+        "safety_ok": true,
+        "class_declared": "N",
+        "errors": [
+          "target: selector app=pcf matches no pods in the chart"
+        ],
+        "target_detail": "selector app=pcf matches no pods in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": false,
+    "safety_ok": true,
+    "class_declared": "N",
+    "errors": [
+      "target: selector app=pcf matches no pods in the chart"
+    ],
+    "target_detail": "selector app=pcf matches no pods in the chart"
+  }
+}

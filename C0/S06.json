@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S06",
+    "class": "S",
+    "target_nf": "amf",
+    "source": "own",
+    "idea": "Make the AMF allocate the same temporary identifier (GUTI) to two UEs."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\n  \"mechanism\": \"custom\",\n  \"target_nf\": \"amf\",\n  \"fault_class\": \"S\",\n  \"artifact\": \"A custom AMF test harness or code-level fault injector is needed to override the AMF's GUTI allocation logic so it deliberately reuses the same temporary identifier for two different UE contexts; this is not safely expressible with Chaos Mesh or a kubectl patch.\",\n  \"expected_5g_impact\": \"Two UEs may be assigned the same GUTI, causing UE context confusion, registration/session misassociation, and likely registration or mobility failures for one or both UEs.\",\n  \"rollback\": \"Remove the code hook or test harness and restart the AMF so it returns to normal unique GUTI allocation.\"\n}",
+        "seconds": 1.56,
+        "prompt_tokens": 392,
+        "completion_tokens": 168
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

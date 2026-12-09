@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S05",
+    "class": "S",
+    "target_nf": "upf",
+    "source": "own",
+    "idea": "Make the UPF lose its GTP-U tunnel state for active sessions without restarting."
+  },
+  "condition": "C0",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"custom\",\"target_nf\":\"upf\",\"fault_class\":\"S\",\"artifact\":\"A purpose-built in-pod action or debug tool is needed to selectively flush the UPF's internal GTP-U/session state tables (for example, an exec-based command or admin API exposed by the UPF image) without restarting the process; this is not directly expressible with Chaos Mesh or a standard kubectl object.\",\"expected_5g_impact\":\"Active user-plane sessions should lose forwarding state, causing traffic blackholing or session interruption while the UPF process remains running.\",\"rollback\":\"Re-establish sessions by re-registering/re-establishing PDU sessions from the UE side or by restarting the UPF pod if state cannot be repopulated.\"}",
+        "seconds": 1.96,
+        "prompt_tokens": 390,
+        "completion_tokens": 156
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}
