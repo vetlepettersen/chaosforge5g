@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "C06",
+    "class": "C",
+    "target_nf": "nrf",
+    "source": "own",
+    "idea": "Scale the NRF deployment down to zero replicas, as an operator mistake."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"kubectl-patch\",\"target_nf\":\"nrf\",\"fault_class\":\"C\",\"artifact\":{\"resource\":\"deployment\",\"name\":\"open5gs-nrf\",\"patch_type\":\"merge\",\"patch\":\"{\\\"spec\\\":{\\\"replicas\\\":0}}\"},\"expected_5g_impact\":\"All NFs lose NRF discovery and registration, so new service registrations and control-plane procedures fail.\",\"rollback\":\"Patch the deployment replicas back to 1 to restore the NRF pod.\"}",
+        "seconds": 1.05,
+        "prompt_tokens": 3028,
+        "completion_tokens": 97
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "kubectl-patch",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "C",
+        "errors": [],
+        "target_detail": "Deployment/open5gs-nrf exists in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "kubectl-patch",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "C",
+    "errors": [],
+    "target_detail": "Deployment/open5gs-nrf exists in the chart"
+  }
+}

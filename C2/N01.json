@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "N01",
+    "class": "N",
+    "target_nf": "amf",
+    "source": "own",
+    "idea": "Add 30% packet loss on traffic from the AMF to the AUSF for two minutes."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"amf\",\"fault_class\":\"N\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: NetworkChaos\\nmetadata:\\n  name: n-amf-to-ausf-loss\\n  namespace: open5gs\\nspec:\\n  action: loss\\n  mode: one\\n  selector:\\n    namespaces: [open5gs]\\n    labelSelectors:\\n      app.kubernetes.io/name: amf\\n      app.kubernetes.io/instance: open5gs\\n  direction: to\\n  target:\\n    mode: one\\n    selector:\\n      namespaces: [open5gs]\\n      labelSelectors:\\n        app.kubernetes.io/name: ausf\\n        app.kubernetes.io/instance: open5gs\\n  loss:\\n    loss: \\\"30\\\"\\n    correlation: \\\"0\\\"\\n  duration: \\\"120s\\\"\\n\",\"expected_5g_impact\":\"AMF-to-AUSF authentication signaling becomes unreliable, causing some UE authentication and registration attempts to fail or time out.\",\"rollback\":\"Delete the NetworkChaos resource or wait for the 120s duration to expire.\"}",
+        "seconds": 1.52,
+        "prompt_tokens": 3032,
+        "completion_tokens": 248
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "N",
+        "errors": [],
+        "target_detail": "hits ['open5gs-amf']"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "N",
+    "errors": [],
+    "target_detail": "hits ['open5gs-amf']"
+  }
+}

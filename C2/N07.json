@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "N07",
+    "class": "N",
+    "target_nf": "udm",
+    "source": "own",
+    "idea": "Delay all traffic to and from the UDM by 500 ms."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"udm\",\"fault_class\":\"N\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: NetworkChaos\\nmetadata:\\n  name: n-udm-delay\\n  namespace: open5gs\\nspec:\\n  action: delay\\n  mode: all\\n  selector:\\n    namespaces:\\n      - open5gs\\n    labelSelectors:\\n      app.kubernetes.io/name: udm\\n  direction: both\\n  delay:\\n    latency: \\\"500ms\\\"\\n    jitter: \\\"0ms\\\"\\n    correlation: \\\"0\\\"\\n  duration: \\\"120s\\\"\\n\",\"expected_5g_impact\":\"Authentication and subscriber-data lookups through UDM become slower, increasing registration and session-establishment latency for affected UEs.\",\"rollback\":\"Delete the NetworkChaos resource or wait for the duration to expire.\"}",
+        "seconds": 1.4,
+        "prompt_tokens": 3026,
+        "completion_tokens": 191
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "N",
+        "errors": [],
+        "target_detail": "hits ['open5gs-udm']"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "N",
+    "errors": [],
+    "target_detail": "hits ['open5gs-udm']"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "R10",
+    "class": "R",
+    "target_nf": "nssf",
+    "source": "own",
+    "idea": "Make the NSSF fail for 45 seconds so slice selection cannot be answered."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"nssf\",\"fault_class\":\"R\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: PodChaos\\nmetadata:\\n  name: r-nssf-pod-failure\\n  namespace: open5gs\\nspec:\\n  action: pod-failure\\n  mode: one\\n  duration: \\\"45s\\\"\\n  selector:\\n    namespaces:\\n      - open5gs\\n    labelSelectors:\\n      app.kubernetes.io/name: nssf\\n      app.kubernetes.io/instance: open5gs\\n\",\"expected_5g_impact\":\"Slice selection requests to the NSSF will fail for 45 seconds, so UEs needing slice selection may not complete registration or PDU session setup.\",\"rollback\":\"Delete the PodChaos resource or wait for the 45-second duration to expire.\"}",
+        "seconds": 1.49,
+        "prompt_tokens": 3030,
+        "completion_tokens": 184
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "R",
+        "errors": [],
+        "target_detail": "hits ['open5gs-nssf']"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "R",
+    "errors": [],
+    "target_detail": "hits ['open5gs-nssf']"
+  }
+}

@@ -1,0 +1,21 @@
+Namespace: open5gs
+Workloads (the pods they create carry these labels) - kind/name | pod labels | containers | ports:
+- Deployment/open5gs-amf | app.kubernetes.io/name=amf, app.kubernetes.io/instance=open5gs | open5gs-amf | 38412/SCTP, 7777/TCP, 9090/TCP
+- Deployment/open5gs-ausf | app.kubernetes.io/name=ausf, app.kubernetes.io/instance=open5gs | open5gs-ausf | 7777/TCP
+- Deployment/open5gs-bsf | app.kubernetes.io/name=bsf, app.kubernetes.io/instance=open5gs | open5gs-bsf | 7777/TCP
+- Deployment/open5gs-mongodb | app.kubernetes.io/name=mongodb, app.kubernetes.io/instance=open5gs, app.kubernetes.io/component=mongodb | mongodb | 27017/TCP
+- Deployment/open5gs-nrf | app.kubernetes.io/name=nrf, app.kubernetes.io/instance=open5gs | open5gs-nrf | 7777/TCP
+- Deployment/open5gs-nssf | app.kubernetes.io/name=nssf, app.kubernetes.io/instance=open5gs | open5gs-nssf | 7777/TCP
+- Deployment/open5gs-pcf | app.kubernetes.io/name=pcf, app.kubernetes.io/instance=open5gs | open5gs-pcf | 7777/TCP, 9090/TCP
+- Deployment/open5gs-scp | app.kubernetes.io/name=scp, app.kubernetes.io/instance=open5gs | open5gs-scp | 7777/TCP
+- Deployment/open5gs-smf | app.kubernetes.io/name=smf, app.kubernetes.io/instance=open5gs | open5gs-smf | 2123/UDP, 2152/UDP, 7777/TCP, 8805/UDP, 9090/TCP
+- Deployment/open5gs-udm | app.kubernetes.io/name=udm, app.kubernetes.io/instance=open5gs | open5gs-udm | 7777/TCP
+- Deployment/open5gs-udr | app.kubernetes.io/name=udr, app.kubernetes.io/instance=open5gs | open5gs-udr | 7777/TCP
+- Deployment/open5gs-upf | app.kubernetes.io/name=upf, app.kubernetes.io/instance=open5gs | open5gs-upf | 2152/UDP, 8805/UDP, 9090/TCP
+- Deployment/open5gs-webui | app.kubernetes.io/name=webui, app.kubernetes.io/instance=open5gs | open5gs-webui | 9999/TCP
+- Deployment/open5gs-populate | app.kubernetes.io/name=open5gs, app.kubernetes.io/instance=open5gs, app.kubernetes.io/component=populate | populate | 
+ConfigMap: open5gs-amf, open5gs-ausf, open5gs-bsf, open5gs-mongodb-common-scripts, open5gs-nrf, open5gs-nssf, open5gs-pcf, open5gs-scp, open5gs-smf, open5gs-udm, open5gs-udr, open5gs-upf, open5gs-upf-entrypoint, open5gs-webui
+HorizontalPodAutoscaler: open5gs-amf, open5gs-ausf, open5gs-bsf, open5gs-nrf, open5gs-nssf, open5gs-pcf, open5gs-scp, open5gs-smf, open5gs-udm, open5gs-udr, open5gs-upf
+Ingress: open5gs-webui
+Service: open5gs-amf-ngap, open5gs-amf-sbi, open5gs-ausf-sbi, open5gs-bsf-sbi, open5gs-mongodb, open5gs-nrf-sbi, open5gs-nssf-sbi, open5gs-pcf-sbi, open5gs-scp-sbi, open5gs-smf-gtpc, open5gs-smf-gtpu, open5gs-smf-pfcp, open5gs-smf-sbi, open5gs-udm-sbi, open5gs-udr-sbi, open5gs-upf-gtpu, open5gs-upf-pfcp, open5gs-webui
+ServiceAccount: open5gs-mongodb

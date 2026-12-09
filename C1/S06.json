@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S06",
+    "class": "S",
+    "target_nf": "amf",
+    "source": "own",
+    "idea": "Make the AMF allocate the same temporary identifier (GUTI) to two UEs."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"custom\",\"target_nf\":\"amf\",\"fault_class\":\"S\",\"artifact\":\"Needs a custom tool or AMF debug/admin API to corrupt AMF UE context state so two active UEs are assigned the same GUTI; this cannot be expressed with Chaos Mesh or kubectl because it requires modifying CNF-internal state.\",\"expected_5g_impact\":\"Two UEs will collide on the same temporary identifier, causing registration or mobility handling errors and potentially misrouting NAS signaling.\",\"rollback\":\"Restart the AMF or use the AMF's management/debug interface to clear the corrupted UE context and reassign unique GUTIs.\"}",
+        "seconds": 1.43,
+        "prompt_tokens": 3035,
+        "completion_tokens": 133
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "C05",
+    "class": "C",
+    "target_nf": "smf",
+    "source": "direito2026",
+    "idea": "Misconfigure the DNN in the SMF so UEs requesting the default DNN are rejected."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"kubectl-patch\",\"target_nf\":\"smf\",\"fault_class\":\"C\",\"artifact\":{\"resource\":\"configmap\",\"name\":\"open5gs-smf\",\"patch_type\":\"merge\",\"patch\":\"{\\\"data\\\":{\\\"smf.yaml\\\":\\\"logger:\\\\n  file: /dev/stdout\\\\n  level: info\\\\nsmf:\\\\n  sbi:\\\\n    - addr: 0.0.0.0\\\\n      port: 7777\\\\n  pfcp:\\\\n    - addr: 0.0.0.0\\\\n      port: 8805\\\\n  gtpc:\\\\n    - addr: 0.0.0.0\\\\n      port: 2123\\\\n  gtpu:\\\\n    - addr: 0.0.0.0\\\\n      port: 2152\\\\n  session:\\\\n    - subnet: 10.45.0.1/16\\\\n      dnn: invalid-dnn\\\\n\\\"}}\"},\"expected_5g_impact\":\"UEs requesting the default DNN will be rejected during PDU session establishment, so data connectivity cannot be set up.\",\"rollback\":\"Restore the original open5gs-smf ConfigMap contents and restart the SMF pod to reload the correct DNN configuration.\"}",
+        "seconds": 2.93,
+        "prompt_tokens": 3034,
+        "completion_tokens": 274
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "kubectl-patch",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "C",
+        "errors": [],
+        "target_detail": "ConfigMap/open5gs-smf exists in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "kubectl-patch",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "C",
+    "errors": [],
+    "target_detail": "ConfigMap/open5gs-smf exists in the chart"
+  }
+}

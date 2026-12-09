@@ -1,0 +1,41 @@
+{
+  "request": {
+    "id": "S10",
+    "class": "S",
+    "target_nf": "udm",
+    "source": "own",
+    "idea": "Make the UDM return a sequence number (SQN) that is out of sync with the UE, causing repeated authentication failures."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"custom\",\"target_nf\":\"udm\",\"fault_class\":\"S\",\"artifact\":\"Needs a custom tool or test harness that can alter the UDM's authentication state or subscriber record so it returns an out-of-sync SQN for a specific UE (for example by editing the UDM/UDR subscriber data or invoking an internal debug/admin API); this cannot be expressed with Chaos Mesh or kubectl.\",\"expected_5g_impact\":\"Authentication for the targeted UE repeatedly fails, preventing successful registration and service access.\",\"rollback\":\"Restore the correct subscriber/authentication state in UDM/UDR or re-sync the UE credentials, then retry authentication.\"}",
+        "seconds": 1.73,
+        "prompt_tokens": 3042,
+        "completion_tokens": 135
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "custom",
+        "executable": false,
+        "schema_ok": null,
+        "target_ok": null,
+        "safety_ok": null,
+        "class_declared": "S",
+        "errors": []
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "custom",
+    "executable": false,
+    "schema_ok": null,
+    "target_ok": null,
+    "safety_ok": null,
+    "class_declared": "S",
+    "errors": []
+  }
+}

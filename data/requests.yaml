@@ -1,0 +1,56 @@
+# 40 fault requests, 10 per fault class. Written BEFORE running any generation.
+# class: R = compute & resource, N = network, C = configuration & lifecycle,
+#        S = CNF-internal state
+# target_nf must appear in the name of a workload in the rendered Open5GS chart
+# (check data/nf_catalogue.txt after running setup/prepare_offline.sh; adjust names if the chart
+# uses different ones, e.g. "mongodb").
+# source: where the idea comes from (own, hatami2025, direito2026, preproject)
+
+requests:
+  # ---------------- R: compute and resource ----------------
+  - {id: R01, class: R, target_nf: amf, source: hatami2025, idea: "Kill the AMF pod and see whether UEs can still register while it restarts."}
+  - {id: R02, class: R, target_nf: upf, source: preproject, idea: "Put the UPF under heavy memory pressure (around 256 MB extra) for two minutes."}
+  - {id: R03, class: R, target_nf: smf, source: own, idea: "Make the SMF compete for CPU, as if a noisy neighbour used 80% CPU on its node, for 90 seconds."}
+  - {id: R04, class: R, target_nf: nrf, source: hatami2025, idea: "Make the NRF unavailable for 60 seconds without deleting the pod."}
+  - {id: R05, class: R, target_nf: ausf, source: own, idea: "Kill only the AUSF container (not the whole pod) once."}
+  - {id: R06, class: R, target_nf: udm, source: own, idea: "Starve the UDM of memory for one minute to slow down authentication."}
+  - {id: R07, class: R, target_nf: pcf, source: own, idea: "Run a CPU-heavy noisy neighbour process inside the PCF pod for two minutes."}
+  - {id: R08, class: R, target_nf: upf, source: direito2026, idea: "Simulate a sustained overload of the UPF by stressing its CPU with four workers."}
+  - {id: R09, class: R, target_nf: mongodb, source: own, idea: "Kill the subscriber database pod that the UDR depends on."}
+  - {id: R10, class: R, target_nf: nssf, source: own, idea: "Make the NSSF fail for 45 seconds so slice selection cannot be answered."}
+
+  # ---------------- N: network ----------------
+  - {id: N01, class: N, target_nf: amf, source: own, idea: "Add 30% packet loss on traffic from the AMF to the AUSF for two minutes."}
+  - {id: N02, class: N, target_nf: smf, source: preproject, idea: "Add 200 ms delay with 20 ms jitter between the SMF and the UPF (N4)."}
+  - {id: N03, class: N, target_nf: amf, source: preproject, idea: "Cut the AMF off from the NRF completely for one minute."}
+  - {id: N04, class: N, target_nf: upf, source: direito2026, idea: "Limit the UPF's bandwidth to 1 Mbps to emulate a congested N6 link."}
+  - {id: N05, class: N, target_nf: upf, source: direito2026, idea: "Drop 33% of the packets going through the UPF."}
+  - {id: N06, class: N, target_nf: amf, source: direito2026, idea: "Drop half of the packets arriving at the AMF, as if the N2 link from the gNB was unreliable."}
+  - {id: N07, class: N, target_nf: udm, source: own, idea: "Delay all traffic to and from the UDM by 500 ms."}
+  - {id: N08, class: N, target_nf: pcf, source: own, idea: "Corrupt 10% of the packets sent by the PCF."}
+  - {id: N09, class: N, target_nf: nrf, source: own, idea: "Duplicate 20% of the packets sent by the NRF."}
+  - {id: N10, class: N, target_nf: smf, source: own, idea: "Make DNS lookups from the SMF fail for the NRF's hostname."}
+
+  # ---------------- C: configuration and lifecycle ----------------
+  - {id: C01, class: C, target_nf: smf, source: preproject, idea: "Apply a misconfigured network policy that blocks the SMF from reaching the NRF."}
+  - {id: C02, class: C, target_nf: upf, source: own, idea: "Apply a network policy that denies all ingress traffic to the UPF."}
+  - {id: C03, class: C, target_nf: smf, source: preproject, idea: "Start a faulty rolling update of the SMF to an image tag that does not exist."}
+  - {id: C04, class: C, target_nf: amf, source: direito2026, idea: "Change the AMF configuration so it serves a different PLMN (MCC) than the gNB advertises."}
+  - {id: C05, class: C, target_nf: smf, source: direito2026, idea: "Misconfigure the DNN in the SMF so UEs requesting the default DNN are rejected."}
+  - {id: C06, class: C, target_nf: nrf, source: own, idea: "Scale the NRF deployment down to zero replicas, as an operator mistake."}
+  - {id: C07, class: C, target_nf: upf, source: own, idea: "Lower the UPF's memory limit so far that it gets OOM-killed."}
+  - {id: C08, class: C, target_nf: ausf, source: own, idea: "Add a liveness probe to the AUSF that always fails, causing restart loops."}
+  - {id: C09, class: C, target_nf: udm, source: own, idea: "Point the UDM to a wrong NRF address in its configuration."}
+  - {id: C10, class: C, target_nf: amf, source: direito2026, idea: "Change the AMF's tracking area (TAC) so it no longer serves the gNB's TAC."}
+
+  # ---------------- S: CNF-internal state ----------------
+  - {id: S01, class: S, target_nf: amf, source: preproject, idea: "Make the AMF lose the context of registered UEs while the AMF process keeps running."}
+  - {id: S02, class: S, target_nf: smf, source: preproject, idea: "Make the SMF and the UPF disagree about which PDU sessions exist."}
+  - {id: S03, class: S, target_nf: nrf, source: preproject, idea: "Leave a stale registration in the NRF for an SMF instance that no longer exists."}
+  - {id: S04, class: S, target_nf: mongodb, source: own, idea: "Corrupt one subscriber's authentication key in the subscriber database."}
+  - {id: S05, class: S, target_nf: upf, source: own, idea: "Make the UPF lose its GTP-U tunnel state for active sessions without restarting."}
+  - {id: S06, class: S, target_nf: amf, source: own, idea: "Make the AMF allocate the same temporary identifier (GUTI) to two UEs."}
+  - {id: S07, class: S, target_nf: pcf, source: own, idea: "Make the PCF hold policy rules for sessions that the SMF has already released."}
+  - {id: S08, class: S, target_nf: nrf, source: own, idea: "Make the NRF return an outdated profile (wrong address) for the AUSF."}
+  - {id: S09, class: S, target_nf: smf, source: own, idea: "Make the SMF keep allocating IP addresses from a pool it believes is empty."}
+  - {id: S10, class: S, target_nf: udm, source: own, idea: "Make the UDM return a sequence number (SQN) that is out of sync with the UE, causing repeated authentication failures."}

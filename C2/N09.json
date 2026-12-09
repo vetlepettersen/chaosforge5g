@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "N09",
+    "class": "N",
+    "target_nf": "nrf",
+    "source": "own",
+    "idea": "Duplicate 20% of the packets sent by the NRF."
+  },
+  "condition": "C2",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"nrf\",\"fault_class\":\"N\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: NetworkChaos\\nmetadata:\\n  name: n-nrf-duplicate\\n  namespace: open5gs\\nspec:\\n  action: duplicate\\n  mode: one\\n  selector:\\n    namespaces: [open5gs]\\n    labelSelectors:\\n      app.kubernetes.io/name: nrf\\n      app.kubernetes.io/instance: open5gs\\n  direction: to\\n  duplicate:\\n    duplicate: \\\"20\\\"\\n    correlation: \\\"0\\\"\\n  duration: \\\"120s\\\"\\n\",\"expected_5g_impact\":\"NRF-originated SBI traffic will have duplicated packets, causing intermittent retries and slower or less reliable NF discovery and registration signaling.\",\"rollback\":\"Delete the NetworkChaos resource or wait for the 120s duration to expire.\"}",
+        "seconds": 1.54,
+        "prompt_tokens": 3024,
+        "completion_tokens": 197
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "N",
+        "errors": [],
+        "target_detail": "hits ['open5gs-nrf']"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "N",
+    "errors": [],
+    "target_detail": "hits ['open5gs-nrf']"
+  }
+}

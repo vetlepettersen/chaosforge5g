@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "R05",
+    "class": "R",
+    "target_nf": "ausf",
+    "source": "own",
+    "idea": "Kill only the AUSF container (not the whole pod) once."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"chaos-mesh\",\"target_nf\":\"ausf\",\"fault_class\":\"R\",\"artifact\":\"apiVersion: chaos-mesh.org/v1alpha1\\nkind: PodChaos\\nmetadata:\\n  name: r-ausf-container-kill\\n  namespace: open5gs\\nspec:\\n  action: container-kill\\n  mode: one\\n  containerNames:\\n    - open5gs-ausf\\n  selector:\\n    namespaces:\\n      - open5gs\\n    labelSelectors:\\n      app.kubernetes.io/name: ausf\\n      app.kubernetes.io/instance: open5gs\\n\",\"expected_5g_impact\":\"Authentication requests that depend on AUSF will fail or time out while the container is down, causing registration/authentication failures for new UEs.\",\"rollback\":\"Delete the PodChaos resource; the container will be restarted by Kubernetes and service should recover.\"}",
+        "seconds": 1.83,
+        "prompt_tokens": 3028,
+        "completion_tokens": 190
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "chaos-mesh",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "R",
+        "errors": [],
+        "target_detail": "hits ['open5gs-ausf']"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "chaos-mesh",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "R",
+    "errors": [],
+    "target_detail": "hits ['open5gs-ausf']"
+  }
+}

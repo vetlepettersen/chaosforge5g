@@ -1,0 +1,43 @@
+{
+  "request": {
+    "id": "C08",
+    "class": "C",
+    "target_nf": "ausf",
+    "source": "own",
+    "idea": "Add a liveness probe to the AUSF that always fails, causing restart loops."
+  },
+  "condition": "C1",
+  "model": "gpt-5.4-mini",
+  "attempts": [
+    {
+      "generation": {
+        "text": "{\"mechanism\":\"kubectl-patch\",\"target_nf\":\"ausf\",\"fault_class\":\"C\",\"artifact\":{\"resource\":\"deployment\",\"name\":\"open5gs-ausf\",\"patch_type\":\"strategic\",\"patch\":\"{\\\"spec\\\":{\\\"template\\\":{\\\"spec\\\":{\\\"containers\\\":[{\\\"name\\\":\\\"open5gs-ausf\\\",\\\"livenessProbe\\\":{\\\"exec\\\":{\\\"command\\\":[\\\"/bin/sh\\\",\\\"-c\\\",\\\"exit 1\\\"]},\\\"initialDelaySeconds\\\":5,\\\"periodSeconds\\\":10,\\\"timeoutSeconds\\\":1,\\\"failureThreshold\\\":1}}]}}}}\"},\"expected_5g_impact\":\"AUSF pods will enter restart loops, causing authentication requests to fail or time out and blocking new UE registrations that require AUSF.\",\"rollback\":\"Remove the livenessProbe patch or restore the original Deployment spec so the AUSF pod can run normally.\"}",
+        "seconds": 1.69,
+        "prompt_tokens": 3031,
+        "completion_tokens": 173
+      },
+      "validation": {
+        "parse_ok": true,
+        "mechanism": "kubectl-patch",
+        "executable": true,
+        "schema_ok": true,
+        "target_ok": true,
+        "safety_ok": true,
+        "class_declared": "C",
+        "errors": [],
+        "target_detail": "Deployment/open5gs-ausf exists in the chart"
+      }
+    }
+  ],
+  "final": {
+    "parse_ok": true,
+    "mechanism": "kubectl-patch",
+    "executable": true,
+    "schema_ok": true,
+    "target_ok": true,
+    "safety_ok": true,
+    "class_declared": "C",
+    "errors": [],
+    "target_detail": "Deployment/open5gs-ausf exists in the chart"
+  }
+}
