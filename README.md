@@ -62,4 +62,4 @@ temperature 0.
 ## Use of AI
 
 The scripts, the knowledge files, the fault requests and the rubric were
-written with the help of the AI assistant Claude.
+written with the help of the AI assistant Claude. Initial architecture layout was designed by me.
